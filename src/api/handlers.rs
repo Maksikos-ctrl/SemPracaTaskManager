@@ -9,18 +9,18 @@ use axum::{
 };
 use serde_json::{json, Value};
 
-// GET /api/tasks - получить все задачи (с фильтрами)
+
 pub async fn get_all_tasks(
     State(state): State<AppState>,
     Query(filters): Query<TaskFilters>,
 ) -> Result<Json<Value>, StatusCode> {
     let tasks = if filters.has_filters() {
-        // Клонируем tag для передачи в функцию
+       
         db::get_tasks_filtered(
             &state.pool,
             filters.parse_status(),
             filters.parse_priority(),
-            filters.tag.clone(), // Клонируем здесь
+            filters.tag.clone(), 
         )
         .await
         .map_err(|_| StatusCode::INTERNAL_SERVER_ERROR)?
@@ -42,7 +42,7 @@ pub async fn get_all_tasks(
     })))
 }
 
-// GET /api/tasks/search?q=term - поиск задач
+// GET /api/tasks/search?q=term 
 pub async fn search_tasks(
     State(state): State<AppState>,
     Query(params): Query<Value>,
@@ -63,7 +63,7 @@ pub async fn search_tasks(
     })))
 }
 
-// GET /api/tasks/:id - получить задачу по ID
+// GET /api/tasks/:id 
 pub async fn get_task(
     State(state): State<AppState>,
     Path(id): Path<i64>,
@@ -81,7 +81,7 @@ pub async fn get_task(
     }
 }
 
-// POST /api/tasks - создать задачу
+// POST /api/tasks
 pub async fn create_task(
     State(state): State<AppState>,
     Json(payload): Json<CreateTask>,
@@ -126,8 +126,8 @@ pub async fn update_task_status(
 
     Ok(Json(json!({
         "success": true,
-        "message": "Task status updated"
- c   as sda   })))
+        "message": "Task status updated",
+ })))
 }
 
 // DELETE /api/tasks/:id - удалить задачу
@@ -183,7 +183,7 @@ pub async fn get_stats(
 }
 
 
-// PUT /api/tasks/:id - полное обновление задачи
+// PUT /api/tasks/:id
 pub async fn update_task(
     State(state): State<AppState>,
     Path(id): Path<i64>,
@@ -219,7 +219,7 @@ pub async fn update_task(
 }
 
 
-// PUT /api/tasks/:id/priority - обновить только приоритет
+// PUT /api/tasks/:id/priority
 pub async fn update_task_priority(
     State(state): State<AppState>,
     Path(id): Path<i64>,
@@ -243,7 +243,7 @@ pub async fn update_task_priority(
 }
 
 
-// PUT /api/tasks/:id/deadline - обновить дедлайн
+// PUT /api/tasks/:id/deadline
 pub async fn update_task_deadline(
     State(state): State<AppState>,
     Path(id): Path<i64>,
@@ -263,7 +263,7 @@ pub async fn update_task_deadline(
     })))
 }
 
-// PUT /api/tasks/:id/tags - обновить теги
+// PUT /api/tasks/:id/tags
 pub async fn update_task_tags(
     State(state): State<AppState>,
     Path(id): Path<i64>,
@@ -286,7 +286,7 @@ pub async fn update_task_tags(
 }
 
 
-// GET /api/tasks/overdue - получить просроченные задачи
+// GET /api/tasks/overdue
 pub async fn get_overdue_tasks(
     State(state): State<AppState>,
 ) -> Result<Json<Value>, StatusCode> {
@@ -302,7 +302,7 @@ pub async fn get_overdue_tasks(
     })))
 }
 
-// GET /api/tasks/due-soon?days=7 - задачи с дедлайном в ближайшие N дней
+// GET /api/tasks/due-soon?days=7
 pub async fn get_tasks_due_soon(
     State(state): State<AppState>,
     Query(params): Query<Value>,
@@ -324,7 +324,7 @@ pub async fn get_tasks_due_soon(
     })))
 }
 
-// GET /api/tasks/with-deadlines - все задачи с дедлайнами
+// GET /api/tasks/with-deadlines
 pub async fn get_tasks_with_deadlines(
     State(state): State<AppState>,
 ) -> Result<Json<Value>, StatusCode> {
@@ -339,7 +339,7 @@ pub async fn get_tasks_with_deadlines(
     })))
 }
 
-// GET /api/export/json - экспорт в JSON
+// GET /api/export/json
 pub async fn export_json(
     State(state): State<AppState>,
 ) -> Result<Json<Value>, StatusCode> {
@@ -357,7 +357,7 @@ pub async fn export_json(
     })))
 }
 
-// GET /api/export/csv - экспорт в CSV
+// GET /api/export/csv 
 pub async fn export_csv(
     State(state): State<AppState>,
 ) -> Result<String, StatusCode> {
@@ -371,7 +371,7 @@ pub async fn export_csv(
     Ok(csv_str)
 }
 
-// GET /api/export/markdown - экспорт в Markdown
+// GET /api/export/markdown
 pub async fn export_markdown(
     State(state): State<AppState>,
 ) -> Result<String, StatusCode> {
@@ -385,7 +385,7 @@ pub async fn export_markdown(
     Ok(md_str)
 }
 
-// POST /api/import/json - импорт из JSON
+// POST /api/import/json 
 pub async fn import_json(
     State(state): State<AppState>,
     Json(payload): Json<Value>,

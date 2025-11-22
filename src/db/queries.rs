@@ -2,7 +2,7 @@ use crate::models::{Task, Priority, TaskStatus};
 use chrono::{DateTime, Utc, Duration}; 
 use sqlx::{Result, SqlitePool, Row};
 
-// Вспомогательная структура для чтения из БД
+
 #[derive(sqlx::FromRow)]
 struct TaskRow {
     id: i64,
